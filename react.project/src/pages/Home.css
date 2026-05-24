@@ -1,0 +1,228 @@
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 7rem 2rem 5rem;
+  max-width: 1300px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.hero-logo-wrap {
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  background-color: aliceblue;
+  margin: 30px;
+}
+
+.hero-inner {
+  position: relative;
+  align-items: center;
+  display: flex;
+  z-index: 2;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title {
+  padding-left: 20px;
+  padding-right: 30px;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--white-dim);
+  max-width: 440px;
+  line-height: 1.8;
+  margin: auto;
+}
+
+.hero-deco {
+  position: absolute;
+  left: -2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: clamp(6rem, 18vw, 14rem);
+  font-weight: 600;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,0.06);
+  /* user-select: none; */
+  pointer-events: none;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Filters */
+.filters-section {
+  padding: 1rem 0 2rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 73px;
+  z-index: 50;
+  background: rgba(10,10,10,0.95);
+  /* backdrop-filter: blur(12px); */
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.5rem 0;
+}
+
+.category-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  color: var(--white-dim);
+  transition: all var(--transition);
+  letter-spacing: 0.03em;
+}
+
+.pill:hover {
+  border-color: var(--border-hover);
+  color: var(--white);
+}
+
+.pill.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  right: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--white-dim);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.search-input {
+  background: var(--black-3);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 0.5rem 2.5rem 0.5rem 1.2rem;
+  color: var(--white);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  outline: none;
+  width: 220px;
+  transition: all var(--transition);
+}
+
+.search-input:focus {
+  border-color: var(--gold-dim);
+  width: 260px;
+}
+
+.search-input::placeholder { color: rgba(168,159,140,0.4); }
+
+/* Products */
+.products-section {
+  padding: 3.5rem 0 6rem;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--white-dim);
+  font-size: 0.95rem;
+}
+
+.empty-icon {
+  font-size: 2.5rem;
+  color: var(--gold-dim);
+  margin-bottom: 1rem;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 3.5rem;
+}
+
+.page-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--white-dim);
+  font-size: 0.875rem;
+  transition: all var(--transition);
+}
+
+.page-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--white);
+}
+
+.page-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .hero { padding: 4rem 1.5rem 3rem; }
+  .filters-bar { flex-direction: column; align-items: flex-start; }
+  .search-input { width: 100%; }
+  .search-input:focus { width: 100%; }
+  .search-wrap { width: 100%; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+}

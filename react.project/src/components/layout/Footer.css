@@ -1,0 +1,227 @@
+.footer {
+  position: relative;
+  background: var(--black-2);
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.footer-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  pointer-events: none;
+}
+
+/* Main grid */
+.footer-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 4rem 2rem 3rem;
+  display: grid;
+  grid-template-columns: 1.4fr auto 1.2fr auto 1.1fr;
+  gap: 0 3rem;
+  align-items: start;
+}
+
+/* Vertical Divider */
+.footer-divider-v {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+  align-self: stretch;
+  min-height: 180px;
+}
+
+/* ── Brand ── */
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+  font-size: 0.8rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.footer-about {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  line-height: 1.85;
+  max-width: 280px;
+  margin-bottom: 1.8rem;
+}
+
+/* Socials */
+.footer-socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  transition: color var(--transition);
+  width: fit-content;
+}
+
+.social-link:hover { color: var(--gold); }
+
+/* ── Branches ── */
+.footer-section-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+  letter-spacing: 0.05em;
+}
+
+.branch-card {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-bottom: 1.4rem;
+  padding: 1rem;
+  background: rgba(201,168,76,0.03);
+  border: 1px solid rgba(201,168,76,0.07);
+  border-radius: 4px;
+  transition: border-color var(--transition);
+}
+
+.branch-card:hover { border-color: var(--border); }
+
+.branch-flag { font-size: 1.4rem; line-height: 1; margin-top: 2px; }
+
+.branch-country {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.branch-address {
+  font-size: 0.8rem;
+  color: var(--white-dim);
+  margin-bottom: 0.5rem;
+}
+
+.branch-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--gold-dim);
+  transition: color var(--transition);
+  direction: ltr;
+}
+
+.branch-phone:hover { color: var(--gold); }
+
+/* ── Contact ── */
+.contact-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: inherit;
+  transition: opacity var(--transition);
+}
+
+.contact-item:hover { opacity: 0.8; }
+
+.contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.07);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  flex-shrink: 0;
+  transition: background var(--transition);
+}
+
+.contact-item:hover .contact-icon { background: rgba(201,168,76,0.12); }
+
+.contact-label {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.15rem;
+}
+
+.contact-value {
+  font-size: 0.875rem;
+  color: var(--white);
+}
+
+/* ── Bottom Bar ── */
+.footer-bottom {
+  border-top: 1px solid rgba(201,168,76,0.07);
+}
+
+.footer-bottom-inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 0.78rem;
+  color: rgba(168,159,140,0.5);
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: rgba(168,159,140,0.4);
+}
+
+.footer-bottom-links .dot { opacity: 0.4; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+  .footer-divider-v { display: none; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem 2rem;
+  }
+  .footer-bottom-inner { flex-direction: column; text-align: center; gap: 0.5rem; }
+}
